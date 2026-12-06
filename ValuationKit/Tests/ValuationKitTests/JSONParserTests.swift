@@ -60,6 +60,16 @@ struct JSONParserTests {
         #expect(company.fiscalYears.count == 5)
     }
 
+    @Test func decimalsAreReadExactly() throws {
+        let json = Self.companyJSON()
+            .replacingOccurrences(of: "145.30", with: "9.8")
+            .replacingOccurrences(of: "3200.0", with: "-0.07")
+        let company = try #require(try JSONCompanyParser().parseSynchronously(Self.file(json)).companies.first)
+        #expect(company.marketPrice == d("9.8"))
+        #expect(company.netDebt == d("-0.07"))
+        #expect(company.fiscalYears.first?.operatingCashFlow == 5200)
+    }
+
     @Test func fileErrors() {
         let parser = JSONCompanyParser()
         #expect(throws: ParsingError.emptyFile) { try parser.parseSynchronously(Data()) }

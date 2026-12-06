@@ -1,0 +1,642 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "—" : {
+
+    },
+    "¿Descartar los cambios?" : {
+
+    },
+    "%" : {
+
+    },
+    "%@ · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ (copia)" : {
+
+    },
+    "%@ no disponible: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ no disponible: %2$@"
+          }
+        }
+      }
+    },
+    "%@: «%@» no es un número válido." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: «%2$@» no es un número válido."
+          }
+        }
+      }
+    },
+    "%@: escribe %@ en lugar de %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: escribe %2$@ en lugar de %3$@."
+          }
+        }
+      }
+    },
+    "%@: fuera de rango." : {
+
+    },
+    "%@: número no válido" : {
+
+    },
+    "%@: valor no válido." : {
+
+    },
+    "%@. FCF real en moneda constante de %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. FCF real en moneda constante de %2$@."
+          }
+        }
+      }
+    },
+    "%lld empresas importadas" : {
+
+    },
+    "5 años" : {
+
+    },
+    "10 años" : {
+
+    },
+    "Acciones en circulación" : {
+
+    },
+    "Aceptar" : {
+
+    },
+    "Al reemplazar se sustituyen sus datos." : {
+
+    },
+    "Añadir" : {
+
+    },
+    "Añadir año" : {
+
+    },
+    "Año" : {
+
+    },
+    "Año %@" : {
+
+    },
+    "Año fuera de rango." : {
+
+    },
+    "Año no válido" : {
+
+    },
+    "Año repetido." : {
+
+    },
+    "Años de proyección" : {
+
+    },
+    "Años fiscales" : {
+
+    },
+    "Automático" : {
+
+    },
+    "Avisos" : {
+
+    },
+    "Base del FCF" : {
+
+    },
+    "Beta" : {
+
+    },
+    "Beta negativa: la acción se movería en sentido contrario al mercado." : {
+
+    },
+    "CAGR no definido: el FCF real inicial o final es ≤ 0." : {
+
+    },
+    "CAGR real del FCF" : {
+
+    },
+    "Calculada" : {
+
+    },
+    "Calcular" : {
+
+    },
+    "Cancelar" : {
+
+    },
+    "CapEx" : {
+
+    },
+    "CapEx negativo: se ha tomado su valor absoluto." : {
+
+    },
+    "CAPM (opcional)" : {
+
+    },
+    "Cargando" : {
+
+    },
+    "Coincide con una empresa de ejemplo, que no se puede reemplazar." : {
+
+    },
+    "Comparación con el mercado" : {
+
+    },
+    "Conservar ambas" : {
+
+    },
+    "Crecimiento" : {
+
+    },
+    "Crecimiento (g)" : {
+
+    },
+    "Crecimiento automático" : {
+
+    },
+    "Crecimiento histórico" : {
+
+    },
+    "Crecimiento manual" : {
+
+    },
+    "Crecimiento terminal" : {
+
+    },
+    "Crecimiento terminal (g∞)" : {
+
+    },
+    "Dato" : {
+
+    },
+    "Datos generales" : {
+
+    },
+    "Descartar cambios" : {
+
+    },
+    "Desglose anual" : {
+
+    },
+    "Deuda neta" : {
+
+    },
+    "Duplicar" : {
+
+    },
+    "Editar" : {
+
+    },
+    "Editar empresa" : {
+
+    },
+    "Ejemplo" : {
+
+    },
+    "El CAGR no está definido (FCF real inicial o final ≤ 0) y no hay suficientes tasas interanuales válidas." : {
+
+    },
+    "El CAGR no está definido (FCF real inicial o final ≤ 0): se usa la media de las tasas interanuales válidas." : {
+
+    },
+    "El crecimiento calculado (%@) se ha limitado al tope de ±%@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "El crecimiento calculado (%1$@) se ha limitado al tope de ±%2$@."
+          }
+        }
+      }
+    },
+    "El crecimiento debe estar entre −50 % y 50 %." : {
+
+    },
+    "El crecimiento manual supera el tope de ±%@." : {
+
+    },
+    "El crecimiento terminal no puede ser inferior a −5 %." : {
+
+    },
+    "El crecimiento terminal no puede superar r − 0,5 %% (%@)." : {
+
+    },
+    "El FCF base es negativo o nulo; el modelo DCF no es aplicable." : {
+
+    },
+    "El FCF base es negativo o nulo; el modelo DCF no es aplicable. Prueba con el último año." : {
+
+    },
+    "El FCF base es negativo o nulo; el modelo DCF no es aplicable. Prueba con la media de los 3 últimos años." : {
+
+    },
+    "El fichero contiene errores." : {
+
+    },
+    "El fichero está vacío." : {
+
+    },
+    "El fichero no contiene empresas." : {
+
+    },
+    "El fichero no tiene un formato válido. %@" : {
+
+    },
+    "El fichero supera el tamaño máximo de 5 MB." : {
+
+    },
+    "El margen de seguridad objetivo debe estar entre 0 % y 90 %." : {
+
+    },
+    "El precio de mercado debe ser mayor que 0." : {
+
+    },
+    "El ticker está repetido en el fichero." : {
+
+    },
+    "El tipo libre de riesgo debe estar entre −2 % y 20 %." : {
+
+    },
+    "El tope de crecimiento debe estar entre 0 % y 50 %." : {
+
+    },
+    "El valor terminal supone el %@ del valor de empresa: el resultado depende mucho de las hipótesis a largo plazo." : {
+
+    },
+    "Eliminar" : {
+
+    },
+    "Empresas" : {
+
+    },
+    "Errores" : {
+
+    },
+    "Escala" : {
+
+    },
+    "Factor" : {
+
+    },
+    "Falta %@." : {
+
+    },
+    "Falta el año %@. El horizonte de 10 años puede no estar disponible." : {
+
+    },
+    "Falta la versión del formato o no es válida." : {
+
+    },
+    "faltan años" : {
+
+    },
+    "Faltan años para este horizonte." : {
+
+    },
+    "FCF" : {
+
+    },
+    "FCF base" : {
+
+    },
+    "FCF real" : {
+
+    },
+    "fila %lld" : {
+
+    },
+    "Flujo de caja operativo" : {
+
+    },
+    "Flujo operativo" : {
+
+    },
+    "Guardar" : {
+
+    },
+    "Hacen falta al menos 5 años; hay %lld." : {
+
+    },
+    "hay un hueco en el año %@" : {
+
+    },
+    "Hay un hueco en el año %@." : {
+
+    },
+    "Histórico" : {
+
+    },
+    "Horizonte histórico" : {
+
+    },
+    "Importación completada" : {
+
+    },
+    "Importada" : {
+
+    },
+    "Importando…" : {
+
+    },
+    "Importar fichero" : {
+
+    },
+    "Importes en %@" : {
+
+    },
+    "Importes en la escala elegida. CapEx en positivo. Inflación media anual en %. Desliza para eliminar un año." : {
+
+    },
+    "Importes en miles de %@" : {
+
+    },
+    "Importes en millones de %@" : {
+
+    },
+    "Inflación" : {
+
+    },
+    "Inflación (%)" : {
+
+    },
+    "Inflación esperada" : {
+
+    },
+    "Inflación media" : {
+
+    },
+    "Infravalorada" : {
+
+    },
+    "Introduce el crecimiento manual." : {
+
+    },
+    "Introduce el margen de seguridad objetivo." : {
+
+    },
+    "Introduce el tipo libre de riesgo, la beta y la prima de riesgo de mercado." : {
+
+    },
+    "Introducida" : {
+
+    },
+    "La beta debe estar entre −1 y 5." : {
+
+    },
+    "La fila tiene más celdas que la cabecera. Revisa el separador decimal." : {
+
+    },
+    "La inflación debe estar entre −1 % y 10 %." : {
+
+    },
+    "La inflación esperada debe estar entre −1 % y 10 %." : {
+
+    },
+    "La inflación esperada supera r − 0,5 %%: el crecimiento terminal se ha limitado a %@." : {
+
+    },
+    "La prima de riesgo debe estar entre 0 % y 15 %." : {
+
+    },
+    "La tasa de descuento debe ser mayor que 0." : {
+
+    },
+    "Las acciones en circulación deben ser mayores que 0." : {
+
+    },
+    "Los 5 años más recientes deben ser consecutivos: falta el año %@." : {
+
+    },
+    "Los años de proyección deben estar entre 5 y 10." : {
+
+    },
+    "Los datos guardados de esta empresa están dañados." : {
+
+    },
+    "Manual" : {
+
+    },
+    "Margen de seguridad" : {
+
+    },
+    "Margen de seguridad objetivo" : {
+
+    },
+    "Media de los 3 últimos años" : {
+
+    },
+    "Media de tasas interanuales" : {
+
+    },
+    "Mercado" : {
+
+    },
+    "Miles" : {
+
+    },
+    "Millones" : {
+
+    },
+    "Moneda" : {
+
+    },
+    "no es un número válido" : {
+
+    },
+    "No se encuentra la tabla anual (la fila que empieza por «año»)." : {
+
+    },
+    "No se pudo importar" : {
+
+    },
+    "No se puede calcular el crecimiento a partir del histórico: introdúcelo manualmente." : {
+
+    },
+    "No se puede calcular el crecimiento: habrá que introducirlo manualmente." : {
+
+    },
+    "No se puede leer el texto del fichero. Guárdalo como UTF-8." : {
+
+    },
+    "No se pueden leer los datos" : {
+
+    },
+    "Nombre" : {
+
+    },
+    "Nombre o ticker" : {
+
+    },
+    "Nueva empresa" : {
+
+    },
+    "Número no válido" : {
+
+    },
+    "Obligatorio" : {
+
+    },
+    "OCF" : {
+
+    },
+    "Opcional" : {
+
+    },
+    "Origen" : {
+
+    },
+    "Parámetros" : {
+
+    },
+    "Peso del valor terminal" : {
+
+    },
+    "Por defecto" : {
+
+    },
+    "Precio de compra objetivo" : {
+
+    },
+    "Precio de mercado" : {
+
+    },
+    "Precio de mercado (opcional)" : {
+
+    },
+    "Precio por acción en %@." : {
+
+    },
+    "Prima de riesgo" : {
+
+    },
+    "Prima de riesgo de mercado" : {
+
+    },
+    "Prima de riesgo de mercado (%)" : {
+
+    },
+    "Proyección" : {
+
+    },
+    "r = R_f + β × PRM" : {
+
+    },
+    "R_f: rentabilidad del bono soberano a 10 años de la moneda de la empresa. β: sensibilidad de la acción frente al mercado (1 = igual que el mercado). PRM: rentabilidad adicional exigida al mercado sobre el activo sin riesgo." : {
+
+    },
+    "Reemplazar" : {
+
+    },
+    "Restablecer" : {
+
+    },
+    "Resultado" : {
+
+    },
+    "Se ignora la clave o columna desconocida «%@»." : {
+
+    },
+    "Seguir editando" : {
+
+    },
+    "Si los rellenas, se precargan al valorar. Siempre podrás revisarlos antes de calcular." : {
+
+    },
+    "Sobrevalorada" : {
+
+    },
+    "Tasa de descuento (CAPM)" : {
+
+    },
+    "Tasa de descuento (r)" : {
+
+    },
+    "Tasa real (informativa)" : {
+
+    },
+    "Ticker" : {
+
+    },
+    "Tipo libre de riesgo" : {
+
+    },
+    "Tipo libre de riesgo (%)" : {
+
+    },
+    "Trading Value App" : {
+
+    },
+    "Último año" : {
+
+    },
+    "Unidades" : {
+
+    },
+    "Valor de empresa (EV)" : {
+
+    },
+    "Valor del equity" : {
+
+    },
+    "Valor intrínseco negativo o nulo." : {
+
+    },
+    "Valor intrínseco por acción" : {
+
+    },
+    "Valor presente" : {
+
+    },
+    "Valor razonable" : {
+
+    },
+    "Valoración" : {
+
+    },
+    "Valoración fundamental de compañías mediante el flujo de caja" : {
+
+    },
+    "Valorar" : {
+
+    },
+    "Versión de formato %lld no soportada." : {
+
+    },
+    "Versión del formato" : {
+
+    },
+    "VP de los flujos proyectados" : {
+
+    },
+    "VP del valor terminal" : {
+
+    },
+    "Ya existe una empresa con el ticker %@" : {
+
+    }
+  },
+  "version" : "1.0"
+}

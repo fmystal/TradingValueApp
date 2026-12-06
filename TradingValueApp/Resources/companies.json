@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "companies": [
+    {
+      "ticker": "EJEMPLO",
+      "name": "Empresa de Ejemplo S.A.",
+      "currency": "EUR",
+      "unit": "millions",
+      "sharesOutstanding": 1250.5,
+      "netDebt": 3200,
+      "marketPrice": 14.53,
+      "capm": { "riskFreeRate": 0.032, "beta": 1.15, "marketRiskPremium": 0.055 },
+      "fiscalYears": [
+        { "year": 2016, "operatingCashFlow": 5200, "capitalExpenditure": 1500, "inflation": -0.002 },
+        { "year": 2017, "operatingCashFlow": 5550, "capitalExpenditure": 1620, "inflation": 0.02 },
+        { "year": 2018, "operatingCashFlow": 5810, "capitalExpenditure": 1700, "inflation": 0.017 },
+        { "year": 2019, "operatingCashFlow": 6050, "capitalExpenditure": 1750, "inflation": 0.007 },
+        { "year": 2020, "operatingCashFlow": 5900, "capitalExpenditure": 1600, "inflation": -0.003 },
+        { "year": 2021, "operatingCashFlow": 6400, "capitalExpenditure": 1800, "inflation": 0.031 },
+        { "year": 2022, "operatingCashFlow": 6900, "capitalExpenditure": 1950, "inflation": 0.084 },
+        { "year": 2023, "operatingCashFlow": 7300, "capitalExpenditure": 2050, "inflation": 0.035 },
+        { "year": 2024, "operatingCashFlow": 7650, "capitalExpenditure": 2100, "inflation": 0.028 },
+        { "year": 2025, "operatingCashFlow": 8000, "capitalExpenditure": 2200, "inflation": 0.027 }
+      ]
+    },
+    {
+      "ticker": "NUBE",
+      "name": "Nube Software Inc. (ficticia)",
+      "currency": "USD",
+      "unit": "millions",
+      "sharesOutstanding": 850,
+      "netDebt": -1200,
+      "marketPrice": 85,
+      "capm": { "riskFreeRate": 0.042, "beta": 1.3, "marketRiskPremium": 0.05 },
+      "fiscalYears": [
+        { "year": 2016, "operatingCashFlow": 400, "capitalExpenditure": 80, "inflation": 0.013 },
+        { "year": 2017, "operatingCashFlow": 480, "capitalExpenditure": 95, "inflation": 0.021 },
+        { "year": 2018, "operatingCashFlow": 590, "capitalExpenditure": 110, "inflation": 0.024 },
+        { "year": 2019, "operatingCashFlow": 700, "capitalExpenditure": 130, "inflation": 0.018 },
+        { "year": 2020, "operatingCashFlow": 860, "capitalExpenditure": 150, "inflation": 0.012 },
+        { "year": 2021, "operatingCashFlow": 1050, "capitalExpenditure": 180, "inflation": 0.047 },
+        { "year": 2022, "operatingCashFlow": 1200, "capitalExpenditure": 200, "inflation": 0.08 },
+        { "year": 2023, "operatingCashFlow": 1420, "capitalExpenditure": 230, "inflation": 0.041 },
+        { "year": 2024, "operatingCashFlow": 1700, "capitalExpenditure": 260, "inflation": 0.029 },
+        { "year": 2025, "operatingCashFlow": 2000, "capitalExpenditure": 300, "inflation": 0.027 }
+      ]
+    },
+    {
+      "ticker": "ELEC",
+      "name": "Eléctrica del Norte S.A. (ficticia)",
+      "currency": "EUR",
+      "unit": "millions",
+      "sharesOutstanding": 1100,
+      "netDebt": 9000,
+      "marketPrice": 9.8,
+      "fiscalYears": [
+        { "year": 2019, "operatingCashFlow": 2100, "capitalExpenditure": 1600, "inflation": 0.007 },
+        { "year": 2020, "operatingCashFlow": 2050, "capitalExpenditure": 1700, "inflation": -0.003 },
+        { "year": 2021, "operatingCashFlow": 2200, "capitalExpenditure": 1650, "inflation": 0.031 },
+        { "year": 2022, "operatingCashFlow": 1900, "capitalExpenditure": 1800, "inflation": 0.084 },
+        { "year": 2023, "operatingCashFlow": 2300, "capitalExpenditure": 1700, "inflation": 0.035 },
+        { "year": 2024, "operatingCashFlow": 2450, "capitalExpenditure": 1750, "inflation": 0.028 },
+        { "year": 2025, "operatingCashFlow": 2500, "capitalExpenditure": 1800, "inflation": 0.027 }
+      ]
+    }
+  ]
+}

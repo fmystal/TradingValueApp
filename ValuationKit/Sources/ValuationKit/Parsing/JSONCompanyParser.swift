@@ -162,13 +162,25 @@ private struct JSONFieldReader {
         guard let raw = value(key) else { return nil }
         guard let number = raw as? NSNumber,
               CFGetTypeID(number) != CFBooleanGetTypeID(),
-              let decimal = Decimal(string: number.stringValue, locale: .posix),
+              let decimal = Self.decimal(from: number),
               !decimal.isNaN
         else {
             report(.invalidValue, field)
             return nil
         }
         return decimal
+    }
+
+    /// `NSNumber.stringValue` usa 17 dígitos (9.8 → "9.800000000000001"); con `Double`
+    /// se usa su representación más corta, que es la que aparece en el fichero.
+    private static func decimal(from number: NSNumber) -> Decimal? {
+        if let decimalNumber = number as? NSDecimalNumber {
+            return decimalNumber.decimalValue
+        }
+        if CFNumberIsFloatType(number) {
+            return Decimal.fromDouble(number.doubleValue)
+        }
+        return Decimal(number.int64Value)
     }
 
     mutating func integer(_ key: String, field: CompanyField) -> Int? {
