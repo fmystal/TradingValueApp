@@ -63,7 +63,7 @@ struct SensitivityView: View {
             .font(.caption.bold())
             .monospacedDigit()
             .foregroundStyle(isBase ? Color.accentColor : Color.secondary)
-            .frame(minWidth: 52, minHeight: 32)
+            .frame(minWidth: 44, minHeight: 32)
     }
 
     @ViewBuilder
@@ -111,7 +111,7 @@ private struct SensitivityCellView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .frame(minWidth: 58, minHeight: 46)
+        .frame(minWidth: 54, minHeight: 46)
         .padding(.horizontal, 2)
         .background(background, in: .rect(cornerRadius: 6))
         .overlay {
@@ -142,5 +142,20 @@ private struct SensitivityCellView: View {
             return Text("\(position): \(value.amountText), \(Text(label.title))\(base)")
         }
         return Text("\(position): \(value.amountText)\(base)")
+    }
+}
+
+#Preview {
+    let company = CSVTemplate.sampleCompany
+    let capm = CAPMInput(
+        riskFreeRate: company.capm?.riskFreeRate ?? 0,
+        beta: company.capm?.beta ?? 1,
+        marketRiskPremium: company.capm?.marketRiskPremium ?? 0
+    )
+    let input = ValuationInput(company: company, horizon: .tenYears, capm: capm)
+    if let result = try? ValuationEngine.calculate(input) {
+        NavigationStack {
+            SensitivityView(matrix: result.sensitivity, currency: company.currency, hasMarketPrice: true)
+        }
     }
 }

@@ -43,6 +43,9 @@ struct ProjectionChart: View {
         }
         .chartForegroundStyleScale([historicalSeries: Color.blue, projectedSeries: Color.green])
         .chartXAxis { yearAxis }
+        // Los años no deben empezar en 0, y el FCF se lee mejor sin forzar el 0.
+        .chartXScale(domain: .automatic(includesZero: false))
+        .chartYScale(domain: .automatic(includesZero: false))
         .frame(height: 220)
         .accessibilityChartDescriptor(self)
     }
@@ -83,6 +86,9 @@ struct NominalRealChart: View {
         }
         .chartForegroundStyleScale([nominalSeries: Color.orange, realSeries: Color.blue])
         .chartXAxis { yearAxis }
+        // Los años no deben empezar en 0, y el FCF se lee mejor sin forzar el 0.
+        .chartXScale(domain: .automatic(includesZero: false))
+        .chartYScale(domain: .automatic(includesZero: false))
         .frame(height: 200)
         .accessibilityChartDescriptor(self)
     }
@@ -150,5 +156,21 @@ private enum CashFlowChartDescriptor {
 extension Decimal {
     var doubleValue: Double {
         NSDecimalNumber(decimal: self).doubleValue
+    }
+}
+
+#Preview {
+    let company = CSVTemplate.sampleCompany
+    let capm = CAPMInput(
+        riskFreeRate: company.capm?.riskFreeRate ?? 0,
+        beta: company.capm?.beta ?? 1,
+        marketRiskPremium: company.capm?.marketRiskPremium ?? 0
+    )
+    let input = ValuationInput(company: company, horizon: .tenYears, capm: capm)
+    if let result = try? ValuationEngine.calculate(input) {
+        List {
+            Section("Histórico y proyección") { ProjectionChart(result: result) }
+            Section("Nominal y real") { NominalRealChart(history: result.history) }
+        }
     }
 }

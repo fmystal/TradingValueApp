@@ -1,10 +1,25 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
+    "" : {
+
+    },
     "—" : {
 
     },
+    ", caso base" : {
+
+    },
     "¿Descartar los cambios?" : {
+
+    },
+    "¿Eliminar «%@»?" : {
+
+    },
+    "¿Eliminar %lld empresas?" : {
+
+    },
+    "(empresa eliminada)" : {
 
     },
     "%" : {
@@ -43,6 +58,26 @@
         }
       }
     },
+    "%@: %@, %@%@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@, %3$@%4$@"
+          }
+        }
+      }
+    },
+    "%@: %@%@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@%3$@"
+          }
+        }
+      }
+    },
     "%@: escribe %@ en lugar de %@." : {
       "localizations" : {
         "es" : {
@@ -54,6 +89,9 @@
       }
     },
     "%@: fuera de rango." : {
+
+    },
+    "%@: No calculable" : {
 
     },
     "%@: número no válido" : {
@@ -68,6 +106,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@. FCF real en moneda constante de %2$@."
+          }
+        }
+      }
+    },
+    "%@. Histórico en moneda constante de %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. Histórico en moneda constante de %2$@."
           }
         }
       }
@@ -94,6 +142,12 @@
 
     },
     "Añadir año" : {
+
+    },
+    "Análisis de sensibilidad" : {
+
+    },
+    "Análisis guardados" : {
 
     },
     "Año" : {
@@ -141,6 +195,9 @@
     "Calculada" : {
 
     },
+    "Calculado con una versión anterior del motor." : {
+
+    },
     "Calcular" : {
 
     },
@@ -157,6 +214,9 @@
 
     },
     "Cargando" : {
+
+    },
+    "Caso base" : {
 
     },
     "Coincide con una empresa de ejemplo, que no se puede reemplazar." : {
@@ -187,6 +247,9 @@
 
     },
     "Crecimiento terminal (g∞)" : {
+
+    },
+    "Crecimiento terminal %@" : {
 
     },
     "Dato" : {
@@ -253,6 +316,9 @@
     "El FCF base es negativo o nulo; el modelo DCF no es aplicable. Prueba con la media de los 3 últimos años." : {
 
     },
+    "El FCF real expresa cada año en moneda constante de %@." : {
+
+    },
     "El fichero contiene errores." : {
 
     },
@@ -289,6 +355,12 @@
     "Eliminar" : {
 
     },
+    "Eliminar (%lld)" : {
+
+    },
+    "Eliminar empresa" : {
+
+    },
     "Empresas" : {
 
     },
@@ -322,16 +394,34 @@
     "FCF base" : {
 
     },
+    "FCF histórico y proyectado" : {
+
+    },
+    "FCF nominal y real" : {
+
+    },
     "FCF real" : {
 
     },
     "fila %lld" : {
 
     },
+    "Flujo de caja libre" : {
+
+    },
     "Flujo de caja operativo" : {
 
     },
     "Flujo operativo" : {
+
+    },
+    "g∞ →" : {
+
+    },
+    "Guarda una valoración desde la pantalla de resultado para verla aquí." : {
+
+    },
+    "Guardado" : {
 
     },
     "Guardar" : {
@@ -436,6 +526,9 @@
     "Los datos guardados de esta empresa están dañados." : {
 
     },
+    "Los datos guardados están dañados." : {
+
+    },
     "Manual" : {
 
     },
@@ -463,6 +556,9 @@
     "Moneda" : {
 
     },
+    "No calculable (r ≤ 0 o g∞ > r − 0,5 %)" : {
+
+    },
     "no es un número válido" : {
 
     },
@@ -470,6 +566,9 @@
 
     },
     "No se pudo importar" : {
+
+    },
+    "No se puede abrir el análisis" : {
 
     },
     "No se puede calcular el crecimiento a partir del histórico: introdúcelo manualmente." : {
@@ -481,6 +580,9 @@
     "No se puede leer el texto del fichero. Guárdalo como UTF-8." : {
 
     },
+    "No se puede recalcular" : {
+
+    },
     "No se pueden leer los datos" : {
 
     },
@@ -488,6 +590,9 @@
 
     },
     "Nombre o ticker" : {
+
+    },
+    "Nominal" : {
 
     },
     "Nueva empresa" : {
@@ -500,6 +605,9 @@
 
     },
     "OCF" : {
+
+    },
+    "OK" : {
 
     },
     "Opcional" : {
@@ -541,10 +649,32 @@
     "Proyección" : {
 
     },
+    "Proyectado" : {
+
+    },
+    "r %@, g∞ %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "r %1$@, g∞ %2$@"
+          }
+        }
+      }
+    },
+    "r ↓" : {
+
+    },
     "r = R_f + β × PRM" : {
 
     },
     "R_f: rentabilidad del bono soberano a 10 años de la moneda de la empresa. β: sensibilidad de la acción frente al mercado (1 = igual que el mercado). PRM: rentabilidad adicional exigida al mercado sobre el activo sin riesgo." : {
+
+    },
+    "Real" : {
+
+    },
+    "Recalcular con la versión actual" : {
 
     },
     "Reemplazar" : {
@@ -562,16 +692,37 @@
     "Seguir editando" : {
 
     },
+    "Selecciona empresas importadas o manuales" : {
+
+    },
+    "Sensibilidad" : {
+
+    },
+    "Serie" : {
+
+    },
     "Si los rellenas, se precargan al valorar. Siempre podrás revisarlos antes de calcular." : {
 
     },
+    "Sin análisis guardados" : {
+
+    },
+    "Sin precio de mercado, las celdas no se colorean." : {
+
+    },
     "Sobrevalorada" : {
+
+    },
+    "Sus análisis guardados se conservarán en el historial." : {
 
     },
     "Tasa de descuento (CAPM)" : {
 
     },
     "Tasa de descuento (r)" : {
+
+    },
+    "Tasa de descuento %@" : {
 
     },
     "Tasa real (informativa)" : {
@@ -607,6 +758,9 @@
     "Valor intrínseco por acción" : {
 
     },
+    "Valor por acción (%@) al variar la tasa de descuento (filas) y el crecimiento terminal (columnas). El resto de parámetros, incluido el crecimiento g, no cambia." : {
+
+    },
     "Valor presente" : {
 
     },
@@ -620,6 +774,9 @@
 
     },
     "Valorar" : {
+
+    },
+    "Versión anterior del motor" : {
 
     },
     "Versión de formato %lld no soportada." : {

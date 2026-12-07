@@ -1,11 +1,15 @@
+import SwiftData
 import SwiftUI
 import ValuationKit
 
 /// Detalle de una empresa: datos generales, horizonte e histórico (RF-02).
 struct CompanyDetailView: View {
     let stored: StoredCompany
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.dismiss) private var dismiss
     @State private var horizon: HistoryHorizon?
     @State private var editorRoute: CompanyEditorRoute?
+    @State private var isConfirmingDeletion = false
 
     var body: some View {
         Group {
@@ -34,6 +38,27 @@ struct CompanyDetailView: View {
         .sheet(item: $editorRoute) { route in
             CompanyEditorView(route: route)
         }
+        .confirmationDialog(
+            String(localized: "¿Eliminar «\(stored.ticker)»?"),
+            isPresented: $isConfirmingDeletion,
+            titleVisibility: .visible
+        ) {
+            Button("Eliminar", role: .destructive) { deleteCompany() }
+            Button("Cancelar", role: .cancel) {}
+        } message: {
+            Text("Sus análisis guardados se conservarán en el historial.")
+        }
+    }
+
+    /// Cierra el detalle y después elimina, para no mostrar un objeto ya borrado.
+    private func deleteCompany() {
+        let company = stored
+        let context = modelContext
+        dismiss()
+        Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            CompanyDeletion.delete([company], in: context)
+        }
     }
 
     private func content(_ company: Company) -> some View {
@@ -51,14 +76,32 @@ struct CompanyDetailView: View {
             if let selected, !history.isEmpty {
                 Section {
                     NavigationLink {
-                        ValuationParametersView(company: company, horizon: selected)
+                        ValuationParametersView(company: company, companyID: stored.id, horizon: selected)
                     } label: {
                         Label("Valorar", systemImage: "function")
                             .font(.headline)
                     }
                 }
                 growthSection(history)
+                Section {
+                    NominalRealChart(history: history)
+                        .padding(.vertical, 8)
+                } header: {
+                    Text("FCF nominal y real")
+                } footer: {
+                    Text("El FCF real expresa cada año en moneda constante de \(String(history.last?.year ?? 0)).")
+                }
                 historySection(company, history: history)
+            }
+
+            if stored.origin.isEditable {
+                Section {
+                    Button("Eliminar empresa", systemImage: "trash", role: .destructive) {
+                        isConfirmingDeletion = true
+                    }
+                } footer: {
+                    Text("Sus análisis guardados se conservarán en el historial.")
+                }
             }
         }
     }

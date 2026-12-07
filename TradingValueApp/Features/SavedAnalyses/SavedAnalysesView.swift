@@ -27,10 +27,8 @@ struct SavedAnalysesView: View {
                 try? modelContext.save()
             }
         }
+        // El destino de `SavedAnalysis` se declara en la raíz (CompanyListView).
         .navigationTitle("Análisis guardados")
-        .navigationDestination(for: SavedAnalysis.self) { analysis in
-            SavedAnalysisView(analysis: analysis)
-        }
         .overlay {
             if analyses.isEmpty {
                 ContentUnavailableView(

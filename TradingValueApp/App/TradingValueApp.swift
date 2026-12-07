@@ -7,7 +7,7 @@ struct TradingValueApp: App {
         WindowGroup {
             RootView()
         }
-        .modelContainer(for: StoredCompany.self)
+        .modelContainer(for: [StoredCompany.self, SavedAnalysis.self])
     }
 }
 

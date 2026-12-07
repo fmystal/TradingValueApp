@@ -3,10 +3,18 @@ import ValuationKit
 
 /// Parámetros de valoración con la tasa de descuento CAPM obligatoria (RF-03).
 struct ValuationParametersView: View {
-    @State private var model: ValuationParametersModel
-    @State private var result: ValuationResult?
+    /// Entrada y resultado de un cálculo, para navegar al resultado y poder guardarlo.
+    private struct Calculation: Hashable {
+        let input: ValuationInput
+        let result: ValuationResult
+    }
 
-    init(company: Company, horizon: HistoryHorizon) {
+    let companyID: UUID
+    @State private var model: ValuationParametersModel
+    @State private var calculation: Calculation?
+
+    init(company: Company, companyID: UUID, horizon: HistoryHorizon) {
+        self.companyID = companyID
         _model = State(initialValue: ValuationParametersModel(company: company, horizon: horizon))
     }
 
@@ -24,7 +32,10 @@ struct ValuationParametersView: View {
 
             Section {
                 Button {
-                    result = try? ValuationEngine.calculate(model.input)
+                    let input = model.input
+                    if let result = try? ValuationEngine.calculate(input) {
+                        calculation = Calculation(input: input, result: result)
+                    }
                 } label: {
                     Text("Calcular")
                         .font(.headline)
@@ -38,8 +49,12 @@ struct ValuationParametersView: View {
         }
         .navigationTitle("Parámetros")
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(item: $result) { result in
-            ValuationResultView(result: result, company: model.company)
+        .navigationDestination(item: $calculation) { calculation in
+            ValuationResultView(
+                result: calculation.result,
+                input: calculation.input,
+                source: .calculated(companyID: companyID)
+            )
         }
     }
 

@@ -1,15 +1,33 @@
+import SwiftData
 import SwiftUI
 import ValuationKit
 
-/// Resultado de la valoración (RF-05).
+/// Resultado de la valoración (RF-05), recién calculado o reabierto desde el historial (RF-08.4).
 struct ValuationResultView: View {
-    let result: ValuationResult
-    let company: Company
+    enum Source {
+        /// Recién calculado; se puede guardar.
+        case calculated(companyID: UUID)
+        /// Reabierto: se muestra exactamente lo guardado, sin recalcular.
+        case saved(SavedAnalysis)
+    }
 
+    let result: ValuationResult
+    let input: ValuationInput
+    let source: Source
+
+    @Environment(\.modelContext) private var modelContext
+    @State private var savedAnalysis: SavedAnalysis?
+    @State private var recalculatedAnalysis: SavedAnalysis?
+    @State private var recalculationError: String?
+
+    private var company: Company { input.company }
     private var caption: String { company.unit.amountsCaption(currency: company.currency) }
 
     var body: some View {
         List {
+            if case .saved(let analysis) = source {
+                savedSection(analysis)
+            }
             headlineSection
             if let comparison = result.marketComparison {
                 marketSection(comparison)
@@ -21,6 +39,8 @@ struct ValuationResultView: View {
                     }
                 }
             }
+            chartSection
+            sensitivitySection
             valueSection
             discountRateSection
             growthSection
@@ -28,6 +48,94 @@ struct ValuationResultView: View {
         }
         .navigationTitle("Resultado")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if case .calculated(let companyID) = source {
+                ToolbarItem(placement: .primaryAction) {
+                    if savedAnalysis == nil {
+                        Button("Guardar", systemImage: "square.and.arrow.down") {
+                            save(companyID: companyID)
+                        }
+                    } else {
+                        Label("Guardado", systemImage: "checkmark.circle.fill")
+                            .labelStyle(.titleAndIcon)
+                            .foregroundStyle(.green)
+                    }
+                }
+            }
+        }
+        .navigationDestination(item: $recalculatedAnalysis) { analysis in
+            SavedAnalysisView(analysis: analysis)
+        }
+        .alert(
+            "No se puede recalcular",
+            isPresented: Binding(get: { recalculationError != nil }, set: { if !$0 { recalculationError = nil } }),
+            presenting: recalculationError
+        ) { _ in
+            Button("Aceptar", role: .cancel) {}
+        } message: { message in
+            Text(message)
+        }
+    }
+
+    // MARK: Acciones
+
+    private func save(companyID: UUID) {
+        let analysis = SavedAnalysis(companyID: companyID, input: input, result: result)
+        modelContext.insert(analysis)
+        try? modelContext.save()
+        savedAnalysis = analysis
+    }
+
+    /// Genera un análisis nuevo con la versión actual del motor; el original no cambia (RF-08.4).
+    private func recalculate(_ analysis: SavedAnalysis) {
+        do {
+            let newResult = try ValuationEngine.calculate(input)
+            let newAnalysis = SavedAnalysis(companyID: analysis.companyID, input: input, result: newResult)
+            modelContext.insert(newAnalysis)
+            try? modelContext.save()
+            recalculatedAnalysis = newAnalysis
+        } catch {
+            recalculationError = error.message
+        }
+    }
+
+    // MARK: Secciones nuevas
+
+    private func savedSection(_ analysis: SavedAnalysis) -> some View {
+        Section {
+            LabeledContent("Guardado", value: analysis.createdAt.formatted(date: .abbreviated, time: .shortened))
+            if analysis.isOutdated {
+                IssueRow(message: String(localized: "Calculado con una versión anterior del motor."), style: .warning)
+                Button("Recalcular con la versión actual", systemImage: "arrow.clockwise") {
+                    recalculate(analysis)
+                }
+            }
+        }
+    }
+
+    private var chartSection: some View {
+        Section {
+            ProjectionChart(result: result)
+                .padding(.vertical, 8)
+        } header: {
+            Text("Flujo de caja libre")
+        } footer: {
+            Text("\(caption). Histórico en moneda constante de \(String(result.baseYear)).")
+        }
+    }
+
+    private var sensitivitySection: some View {
+        Section {
+            NavigationLink {
+                SensitivityView(
+                    matrix: result.sensitivity,
+                    currency: company.currency,
+                    hasMarketPrice: input.marketPrice != nil
+                )
+            } label: {
+                Label("Análisis de sensibilidad", systemImage: "square.grid.3x3")
+            }
+        }
     }
 
     // MARK: Secciones
